@@ -21,9 +21,11 @@ spec:
           volumeMounts:
             - name: site
               mountPath: /usr/share/nginx/html
+            - name: conf
+              mountPath: /etc/nginx/conf.d
           readinessProbe:
             httpGet:
-              path: /
+              path: /healthz
               port: 80
           resources:
             requests:
@@ -35,3 +37,6 @@ spec:
         - name: site
           configMap:
             name: site-content
+        - name: conf
+          configMap:
+            name: nginx-conf

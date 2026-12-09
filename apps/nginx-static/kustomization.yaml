@@ -10,3 +10,7 @@ configMapGenerator:
     namespace: nginx-static
     files:
       - index.html
+  - name: nginx-conf
+    namespace: nginx-static
+    files:
+      - default.conf
