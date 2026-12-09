@@ -1,0 +1,37 @@
+# Flux Operator, installed here only for its Web UI.
+# This cluster's Flux was bootstrapped with the flux CLI (clusters/my-cluster/flux-system).
+# Do NOT create a FluxInstance: that would make the operator take over the Flux installation.
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: flux-operator
+  namespace: flux-system
+spec:
+  interval: 30m
+  chartRef:
+    kind: OCIRepository
+    name: flux-operator
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    remediation:
+      retries: 3
+  values:
+    web:
+      enabled: true
+      # No authentication config = anonymous, read-only access (no Secrets/ConfigMap data shown).
+      ingress:
+        enabled: true
+        className: nginx
+        annotations:
+          cert-manager.io/cluster-issuer: local-ca
+        hosts:
+          - host: flux.localhost
+            paths:
+              - path: /
+                pathType: Prefix
+        tls:
+          - secretName: flux-web-tls
+            hosts:
+              - flux.localhost
