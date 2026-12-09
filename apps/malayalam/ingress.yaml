@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: malayalam
+  namespace: malayalam
+  annotations:
+    cert-manager.io/cluster-issuer: local-ca
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - malayalam.localhost
+      secretName: malayalam-tls
+  rules:
+    - host: malayalam.localhost
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: malayalam
+                port:
+                  number: 80
