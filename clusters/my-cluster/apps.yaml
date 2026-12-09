@@ -4,6 +4,8 @@ metadata:
   name: nginx-static
   namespace: flux-system
 spec:
+  dependsOn:
+    - name: infrastructure
   interval: 5m
   path: ./apps/nginx-static
   prune: true
