@@ -1,0 +1,26 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: metrics-server
+  namespace: kube-system
+spec:
+  interval: 30m
+  chart:
+    spec:
+      chart: metrics-server
+      version: "3.14.x"
+      sourceRef:
+        kind: HelmRepository
+        name: metrics-server
+      interval: 12h
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    remediation:
+      retries: 3
+  values:
+    args:
+      # Docker Desktop / kind kubelets use self-signed serving certs that only
+      # name the hostname, so metrics-server cannot verify them. Local clusters only.
+      - --kubelet-insecure-tls
