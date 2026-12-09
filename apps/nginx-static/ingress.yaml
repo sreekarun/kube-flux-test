@@ -3,8 +3,15 @@ kind: Ingress
 metadata:
   name: nginx-static
   namespace: nginx-static
+  annotations:
+    # cert-manager sees this and issues a cert into secretName below
+    cert-manager.io/cluster-issuer: local-ca
 spec:
   ingressClassName: nginx
+  tls:
+    - hosts:
+        - nginx-static.localhost
+      secretName: nginx-static-tls
   rules:
     - host: nginx-static.localhost
       http:
